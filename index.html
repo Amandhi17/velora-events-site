@@ -133,13 +133,36 @@ header .btn{min-height:42px;padding:0 18px}
 .chips button{min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Jost;cursor:pointer;display:flex;align-items:center;gap:10px}
 .chips button[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 0 0 0 1.5px var(--teal)}
 .chips i{display:flex}.chips i b{width:12px;height:12px;border-radius:50%;margin-left:-3px;border:1px solid #0002}
-.board{background:var(--card);border-radius:24px;padding:18px;box-shadow:0 30px 60px -30px #42302866;display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:auto auto auto;gap:12px}
-.board .big{grid-row:span 2;border-radius:16px;overflow:hidden;position:relative}
-.board .big img{width:100%;height:100%;object-fit:cover;min-height:300px;transition:opacity .4s}
-.board .sw{display:grid;grid-template-columns:repeat(4,1fr);border-radius:16px;overflow:hidden;min-height:140px}
+.board{background:color-mix(in srgb,var(--cl,#fbf8f3) 35%,#fffdf9);border:1px solid color-mix(in srgb,var(--c1,#e2d6c6) 60%,transparent);border-radius:24px;padding:18px;box-shadow:0 30px 60px -30px #42302866;transition:background .6s,border-radius .5s,padding .5s,gap .5s,border-color .6s;display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:auto auto auto;gap:12px}
+.board .big{grid-row:span 2;border-radius:16px;overflow:hidden;position:relative;transition:border-radius .6s}.board .tint{position:absolute;inset:0;background:var(--c2,#c9b29b);mix-blend-mode:soft-light;opacity:.6;pointer-events:none;transition:background .6s}.board .big::after{content:"";position:absolute;inset:12px;border:1px solid #fff0;border-radius:inherit;pointer-events:none;transition:border-color .5s}
+.board .big img{width:100%;height:100%;object-fit:cover;min-height:300px;transition:opacity .4s,filter .6s}
+.board .sw{display:grid;grid-template-columns:repeat(4,1fr);border-radius:16px;overflow:hidden;min-height:140px;transition:border-radius .5s,gap .5s,min-height .5s}
 .board .sw div{display:flex;align-items:flex-end;padding:8px;font-size:11px;transition:background .5s}
 .board .note2{border-radius:16px;padding:18px;transition:background .5s,color .5s}
 .board .note2 b{font:600 italic 28px/1.1 "Cormorant Garamond",serif;display:block;margin-bottom:6px}
+.board .fl{display:block;margin-top:10px;padding-top:10px;border-top:1px solid currentColor;font-size:13px;opacity:.85}
+.board[data-feel=Classic] .big{border-radius:999px 999px 16px 16px}
+.board[data-feel=Classic] .note2{text-align:center}
+.board[data-feel=Modern]{border-radius:0;gap:0;padding:0;overflow:hidden}
+.board[data-feel=Modern] .big,.board[data-feel=Modern] .sw,.board[data-feel=Modern] .note2{border-radius:0}
+.board[data-feel=Modern] .big img{filter:contrast(1.1) saturate(.85)}
+.board[data-feel=Modern] .note2 b{font:600 25px/1.15 Jost,sans-serif}
+.board[data-feel=Modern] .foot{padding:14px 18px}
+.board[data-feel=Rustic]{border:2px dashed var(--c2,#8b7357);border-radius:10px}
+.board[data-feel=Rustic] .big,.board[data-feel=Rustic] .sw,.board[data-feel=Rustic] .note2{border-radius:6px}
+.board[data-feel=Rustic] .big img{filter:sepia(.4) saturate(.85) brightness(1.03)}
+.board[data-feel=Rustic] .note2 b{font:400 36px/1 "Pinyon Script",cursive}
+.board[data-feel=Luxury]{border-radius:28px;box-shadow:0 40px 80px -30px #42302899,inset 0 0 0 6px color-mix(in srgb,var(--c2,#c9b29b) 35%,transparent)}
+.board[data-feel=Luxury] .big::after{border-color:#ffffffb3}
+.board[data-feel=Luxury] .big img{filter:contrast(1.06) brightness(.96)}
+.board[data-feel=Luxury] .note2 b{font:600 32px/1.05 "Cormorant Garamond",serif}
+.board[data-feel=Minimal]{padding:30px;gap:22px;border-radius:4px;box-shadow:none}
+.board[data-feel=Minimal] .big,.board[data-feel=Minimal] .note2{border-radius:2px}
+.board[data-feel=Minimal] .big img{filter:grayscale(.6) brightness(1.06)}
+.board[data-feel=Minimal] .tint{opacity:.3}
+.board[data-feel=Minimal] .sw{min-height:56px;gap:8px;border-radius:0}.board[data-feel=Minimal] .sw div{border-radius:50%;aspect-ratio:1;font-size:0;padding:0;align-self:center;border:1px solid #0001}
+.board[data-feel=Minimal] .note2{background:none!important;color:var(--ink)!important;border-top:1px solid var(--c2,#c9b29b);padding:16px 0 0}
+.board[data-feel=Minimal] .note2 b{font:500 24px/1.2 "Cormorant Garamond",serif}
 .board .note2 p{font-size:14px;opacity:.9}
 .board .foot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:6px 4px 2px}
 .board .foot span{color:var(--soft);font-size:14px}
@@ -159,10 +182,10 @@ header .btn{min-height:42px;padding:0 18px}
         <h3>The feel</h3>
         <div class="chips" id="feel" role="group" aria-label="Feel"></div>
       </div>
-      <div class="board" aria-live="polite">
-        <div class="big"><img id="mbImg" src="img/aisle.jpg" alt=""></div>
+      <div class="board" id="board" aria-live="polite">
+        <div class="big"><img id="mbImg" src="img/aisle.jpg" alt=""><i class="tint"></i></div>
         <div class="sw" id="mbSw"></div>
-        <div class="note2" id="mbNote"><b></b><p></p></div>
+        <div class="note2" id="mbNote"><b></b><p></p><small class="fl" id="mbFeel"></small></div>
         <div class="foot"><span id="mbSum"></span><a class="btn gold" id="mbWa" href="https://wa.me/94767773029" target="_blank" rel="noopener">Send this idea on WhatsApp</a></div>
       </div>
     </div>
@@ -393,14 +416,20 @@ const pal=[
  ['Midnight silver',['#1c1f2b','#3b4256','#c9ccd6','#f4f5f8'],'Modern and glamorous','Mirror tables, silver sequins and crystal lighting.']
 ];
 const feel=['Classic','Modern','Rustic','Luxury','Minimal'];
+const feelTxt={Classic:'Classic: symmetrical tables, tall centrepieces, arches and candlelight.',Modern:'Modern: clean lines, geometric stands and sculptural florals.',Rustic:'Rustic: natural wood, jute, wildflowers and fairy lights.',Luxury:'Luxury: layered linens, crystal, gold cutlery and grand florals.',Minimal:'Minimal: fewer, bolder pieces, single stems and open space.'};
+const lum=c=>{const k=parseInt(c.slice(1),16);return((k>>16)*299+((k>>8)&255)*587+(k&255)*114)/1000};
 const st={o:0,p:0,f:3};
 const chip=(arr,k,fn)=>arr.map((x,i)=>`<button type="button" data-k="${k}" data-i="${i}" aria-pressed="${st[k]===i}">${fn(x)}</button>`).join('');
 $('occ').innerHTML=chip(occ,'o',x=>x[0]);
 $('pal').innerHTML=chip(pal,'p',x=>`<i>${x[1].map(c=>`<b style="background:${c}"></b>`).join('')}</i>${x[0]}`);
 $('feel').innerHTML=chip(feel,'f',x=>x);
 function mood(){
- const o=occ[st.o],p=pal[st.p],f=feel[st.f];
- const img=$('mbImg');img.style.opacity=0;setTimeout(()=>{img.src=`img/${o[1]}.jpg`;img.alt=`${o[0]} inspiration photo`;img.style.opacity=1},200);
+ const o=occ[st.o],p=pal[st.p],f=feel[st.f],bd=$('board');
+ bd.dataset.feel=f;
+ const byL=[...p[1]].sort((a,b)=>lum(b)-lum(a));
+ bd.style.setProperty('--cl',byL[0]);bd.style.setProperty('--c1',p[1][1]);bd.style.setProperty('--c2',p[1][2]);
+ $('mbFeel').textContent=feelTxt[f];
+ const img=$('mbImg'),src=`img/${o[1]}.jpg`;if(img.getAttribute('src')!==src){img.style.opacity=0;setTimeout(()=>{img.src=src;img.alt=`${o[0]} inspiration photo`;img.style.opacity=1},200)}else img.alt=`${o[0]} inspiration photo`;
  $('mbSw').innerHTML=p[1].map(c=>{const n=parseInt(c.slice(1),16),l=((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000;return `<div style="background:${c};color:${l>150?'#2b1f1a':'#fff'}">${c}</div>`}).join('');
  const n=$('mbNote');n.style.background=p[1][2];{const k=parseInt(p[1][2].slice(1),16);n.style.color=((k>>16)*299+((k>>8)&255)*587+(k&255)*114)/1000>150?'#2b1f1a':'#fff'}
  n.querySelector('b').textContent=p[2];n.querySelector('p').textContent=p[3];
