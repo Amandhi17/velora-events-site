@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Velora Events</title>
-<meta name="claude:search" content="A demo website for Velora Events, an elegant event planning studio in Sri Lanka covering weddings, homecomings, engagements, corporate events and birthdays. Visitors watch a slideshow hero, browse services, try a mood board tool that previews colour themes, view a filterable gallery and send an inquiry straight to WhatsApp. Ivory, sand, mocha and espresso brown with large event photography, like a luxury wedding planner's site.">
+<meta name="claude:search" content="A demo website for Velora Events, an elegant event planning studio in Sri Lanka covering weddings, homecomings, engagements, corporate events and birthdays. Visitors watch a slideshow hero, browse services, try a mood board tool that previews colour themes, view a filterable gallery and send an inquiry straight to WhatsApp. Light ivory, sand, mocha and espresso brown with large event photography, like a luxury wedding planner's site.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#1e1612);--ink:light-dark(#2b1f1a,#f4efe6);--soft:light-dark(#6e5a4c,#c9b29b);--teal:#423028;--deep:light-dark(#423028,#2a1e19);--blush:light-dark(#e9dfd2,#2f231d);--rose:#c9b29b;--gold:#c9b29b;--acc:light-dark(#8b7357,#c9b29b);--card:light-dark(#fbf8f3,#2a1f1a);--line:light-dark(#e2d6c6,#3e2f27)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#f4efe6;--ink:#2b1f1a;--soft:#6e5a4c;--teal:#423028;--deep:#423028;--blush:#e9dfd2;--rose:#c9b29b;--gold:#c9b29b;--acc:#8b7357;--card:#fbf8f3;--line:#e2d6c6}
+
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
@@ -33,20 +33,20 @@ section{padding:clamp(70px,10vw,120px) 0}
 <div id="bar"></div>
 
 <style>
-header{position:fixed;top:0;left:0;right:0;z-index:20;color:#f4efe6;transition:background .4s,box-shadow .4s}
-header.solid{background:#423028f2;backdrop-filter:blur(10px);box-shadow:0 6px 24px #0003}
+header{position:fixed;top:0;left:0;right:0;z-index:20;color:#423028;transition:background .4s,box-shadow .4s}
+header.solid{background:#f4efe6f2;backdrop-filter:blur(10px);box-shadow:0 6px 24px #4230281f}
 header .wrap{display:flex;align-items:center;gap:20px;min-height:74px}
 .logo{font:600 28px "Cormorant Garamond",serif;text-decoration:none;display:flex;align-items:center;gap:10px}
 .logo svg{width:34px;height:34px}
 nav{display:flex;gap:26px;margin-left:auto}nav a{text-decoration:none;font-size:15px;position:relative}
 nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .3s}nav a:hover::after{transform:scaleX(1)}
 header .btn{min-height:42px;padding:0 18px}
-.menu{display:none;margin-left:auto;background:none;border:1.5px solid #f4efe6;color:#f4efe6;border-radius:10px;width:46px;height:44px;font-size:20px;cursor:pointer}
-@media(max-width:940px){nav{display:none;position:absolute;top:74px;left:0;right:0;flex-direction:column;gap:0;background:#423028;padding:8px 20px 18px}nav.open{display:flex}nav a{padding:12px 0;border-bottom:1px solid #ffffff1f}.menu{display:block}header .hwa{display:none}}
+.menu{display:none;margin-left:auto;background:none;border:1.5px solid #423028;color:#423028;border-radius:10px;width:46px;height:44px;font-size:20px;cursor:pointer}
+@media(max-width:940px){nav{display:none;position:absolute;top:74px;left:0;right:0;flex-direction:column;gap:0;background:#f4efe6;padding:8px 20px 18px}nav.open{display:flex}nav a{padding:12px 0;border-bottom:1px solid #e2d6c6}.menu{display:block}header .hwa{display:none}}
 </style>
 <header id="hdr">
   <div class="wrap">
-    <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#c9b29b" stroke-width="1.5"/><path d="M12 11l8 19 8-19" fill="none" stroke="#c9b29b" stroke-width="1.8" stroke-linecap="round"/></svg>Velora</a>
+    <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#8b7357" stroke-width="1.5"/><path d="M12 11l8 19 8-19" fill="none" stroke="#8b7357" stroke-width="1.8" stroke-linecap="round"/></svg>Velora</a>
     <button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
     <nav id="nav">
       <a href="#services">Services</a><a href="#mood">Design your event</a><a href="#gallery">Gallery</a><a href="#packages">Packages</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
@@ -56,20 +56,20 @@ header .btn{min-height:42px;padding:0 18px}
 </header>
 
 <style>
-.hero{--acc:#c9b29b;position:relative;min-height:max(620px,100svh);display:grid;align-items:center;color:#fff;padding:120px 0 60px;background:#241914;overflow:hidden}
+.hero{--acc:#8b7357;position:relative;min-height:max(620px,100svh);display:grid;align-items:center;color:#2b1f1a;padding:120px 0 60px;background:#f4efe6;overflow:hidden}
 .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 1.6s ease,transform 7s linear}
-.slides img.on{opacity:.62;transform:scale(1)}
-.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 20% 60%,#423028cc,#24191440 70%),linear-gradient(180deg,#24191400 60%,#241914 100%)}
+.slides img.on{opacity:1;transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f4efe6f5 0%,#f4efe6e0 38%,#f4efe633 72%,#f4efe600 100%),linear-gradient(180deg,#f4efe600 75%,#f4efe6 100%)}@media(max-width:760px){.hero::after{background:linear-gradient(180deg,#f4efe6d9,#f4efe6f0)}}
 .hero .wrap{position:relative;z-index:1;width:100%}
 .hero h1{font-size:clamp(46px,6.6vw,88px);max-width:14ch;font-weight:500}
-.hero h1 em{font-style:italic;color:var(--rose)}
-.hero p{font-size:clamp(17px,2vw,20px);max-width:50ch;margin:22px 0 32px;color:#ece3d6}
+.hero h1 em{font-style:italic;color:#8b7357}
+.hero p{font-size:clamp(17px,2vw,20px);max-width:50ch;margin:22px 0 32px;color:#4a3a31}
 .hero .row{display:flex;flex-wrap:wrap;gap:14px}
 .dots{display:flex;gap:10px;margin-top:46px}
 .dots button{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
-.dots button::before{content:"";width:28px;height:3px;border-radius:3px;background:#ffffff55;transition:background .3s}
+.dots button::before{content:"";width:28px;height:3px;border-radius:3px;background:#42302840;transition:background .3s}
 .dots button[aria-current=true]::before{background:var(--gold)}
-.ring{position:absolute;right:clamp(-120px,-4vw,0px);top:50%;width:min(46vw,560px);aspect-ratio:1;translate:0 -50%;border:1px solid #c9b29b55;border-radius:50%;z-index:1;pointer-events:none;animation:spin 60s linear infinite}
+.ring{position:absolute;right:clamp(-120px,-4vw,0px);top:50%;width:min(46vw,560px);aspect-ratio:1;translate:0 -50%;border:1px solid #8b735755;border-radius:50%;z-index:1;pointer-events:none;animation:spin 60s linear infinite}
 .ring::before{content:"";position:absolute;inset:7%;border:1px dashed #c9b29b40;border-radius:50%}
 @keyframes spin{to{rotate:360deg}}
 @media(max-width:700px){.ring{display:none}}
@@ -94,9 +94,9 @@ header .btn{min-height:42px;padding:0 18px}
 </section>
 
 <style>
-.marq{background:var(--deep);color:#f4efe6;overflow:hidden;padding:18px 0;border-block:1px solid #c9b29b40}
+.marq{background:#c9b29b;color:#2b1f1a;overflow:hidden;padding:18px 0}
 .marq div{display:flex;gap:44px;width:max-content;animation:mq 32s linear infinite;font:500 italic 24px "Cormorant Garamond",serif}
-.marq span::after{content:"✦";color:var(--gold);font-style:normal;font-size:14px;margin-left:44px}
+.marq span::after{content:"✦";color:#423028;font-style:normal;font-size:14px;margin-left:44px}
 @keyframes mq{to{transform:translateX(-50%)}}
 </style>
 <div class="marq" aria-hidden="true"><div id="mq"></div></div>
@@ -132,8 +132,6 @@ header .btn{min-height:42px;padding:0 18px}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chips button{min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Jost;cursor:pointer;display:flex;align-items:center;gap:10px}
 .chips button[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 0 0 0 1.5px var(--teal)}
-:root[data-theme=dark] .chips button[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chips button[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold)}}
 .chips i{display:flex}.chips i b{width:12px;height:12px;border-radius:50%;margin-left:-3px;border:1px solid #0002}
 .board{background:var(--card);border-radius:24px;padding:18px;box-shadow:0 30px 60px -30px #42302866;display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:auto auto auto;gap:12px}
 .board .big{grid-row:span 2;border-radius:16px;overflow:hidden;position:relative}
@@ -172,13 +170,13 @@ header .btn{min-height:42px;padding:0 18px}
 </section>
 
 <style>
-#process{--acc:#c9b29b;background:var(--deep);color:#f4efe6;position:relative;overflow:hidden}
-#process .lead{color:#ddd0c0}
+#process{background:var(--card);border-block:1px solid var(--line);color:var(--ink);position:relative;overflow:hidden}
+#process .lead{color:var(--soft)}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:34px;margin-top:54px;position:relative}
 .steps div{position:relative;padding-top:64px}
-.steps div::before{content:attr(data-n);position:absolute;top:0;left:0;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font:600 22px "Cormorant Garamond",serif;color:var(--gold)}
+.steps div::before{content:attr(data-n);position:absolute;top:0;left:0;width:48px;height:48px;border-radius:50%;border:1px solid var(--acc);display:grid;place-items:center;font:600 22px "Cormorant Garamond",serif;color:var(--acc)}
 .steps div::after{content:"";position:absolute;top:24px;left:60px;right:-20px;height:1px;background:linear-gradient(90deg,#c9b29b80,#c9b29b00)}
-.steps h3{font-size:28px;margin-bottom:8px}.steps p{color:#ddd0c0}
+.steps h3{font-size:28px;margin-bottom:8px}.steps p{color:var(--soft)}
 </style>
 <section id="process">
   <div class="wrap">
@@ -229,9 +227,9 @@ dialog p{color:#f4efe6;margin-top:10px;text-align:center;font:italic 22px "Cormo
 .pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:48px;align-items:stretch}
 .pk article{border-radius:22px;padding:34px 30px;border:1px solid var(--line);display:flex;flex-direction:column;gap:16px;background:var(--bg);transition:transform .4s}
 .pk article:hover{transform:translateY(-6px)}
-.pk article.hi{background:var(--teal);color:#f4efe6;border-color:var(--teal);position:relative}
+.pk article.hi{background:#8b7357;color:#fff;border-color:#8b7357;position:relative}
 .pk .tag{position:absolute;top:-14px;left:30px;background:var(--gold);color:#2b1f1a;font-size:13px;font-weight:600;padding:4px 14px;border-radius:99px}
-.pk h3{font-size:34px}.pk .pr{font:italic 500 22px "Cormorant Garamond",serif;color:var(--acc)}.pk .hi .pr{color:var(--gold)}
+.pk h3{font-size:34px}.pk .pr{font:italic 500 22px "Cormorant Garamond",serif;color:var(--acc)}.pk .hi .pr{color:#f4efe6}.pk .hi li::before{color:#f4efe6}.pk .tag{background:#423028!important;color:#f4efe6!important}
 .pk ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 .pk li{padding-left:26px;position:relative}.pk li::before{content:"✦";position:absolute;left:0;color:var(--acc);font-size:13px;top:3px}
 .pk .btn{margin-top:auto;align-self:start}
@@ -288,14 +286,14 @@ details p{padding:0 0 22px;color:var(--soft);max-width:65ch}
 </section>
 
 <style>
-#contact{--acc:#c9b29b;background:var(--deep);color:#f4efe6;position:relative;overflow:hidden}
+#contact{background:var(--bg);color:var(--ink);position:relative;overflow:hidden}
 .ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,6vw,80px);align-items:start}
 @media(max-width:860px){.ct{grid-template-columns:1fr}}
-.ct .lead{color:#ddd0c0}
+.ct .lead{color:var(--soft)}
 .ways{display:grid;gap:14px;margin-top:30px}
-.ways a,.ways div{display:flex;flex-direction:column;padding:18px 20px;border:1px solid #ffffff2a;border-radius:16px;text-decoration:none;transition:border-color .3s}
-.ways small{color:#d6c6b3;font-size:14px}.ways b{font-size:19px;font-weight:600}
-.ways a:hover{border-color:var(--gold)}
+.ways a,.ways div{display:flex;flex-direction:column;padding:18px 20px;border:1px solid var(--line);background:var(--card);border-radius:16px;text-decoration:none;transition:border-color .3s}
+.ways small{color:var(--soft);font-size:14px}.ways b{font-size:19px;font-weight:600}
+.ways a:hover{border-color:var(--acc)}
 form{background:var(--card);color:var(--ink);border-radius:24px;padding:clamp(22px,4vw,38px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;box-shadow:0 30px 60px -30px #0008}
 @media(max-width:560px){form{grid-template-columns:1fr}}
 label{display:grid;gap:6px;font-size:14px;font-weight:500}
@@ -336,7 +334,7 @@ form .btn{justify-content:center}
 </section>
 
 <style>
-footer{background:#1a120e;color:#c9b29b;padding:46px 0;font-size:14px}
+footer{background:#423028;color:#c9b29b;padding:46px 0;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
 footer .logo{color:#f4efe6}
 footer nav{display:flex;margin:0;gap:20px;position:static;flex-direction:row;background:none;padding:0}
