@@ -134,8 +134,18 @@ header .btn{min-height:42px;padding:0 18px}
 .chips button[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 0 0 0 1.5px var(--teal)}
 .chips i{display:flex}.chips i b{width:12px;height:12px;border-radius:50%;margin-left:-3px;border:1px solid #0002}
 .board{background:color-mix(in srgb,var(--cl,#fbf8f3) 35%,#fffdf9);border:1px solid color-mix(in srgb,var(--c1,#e2d6c6) 60%,transparent);border-radius:24px;padding:18px;box-shadow:0 30px 60px -30px #42302866;transition:background .6s,border-radius .5s,padding .5s,gap .5s,border-color .6s;display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:auto auto auto;gap:12px}
-.board .big{grid-row:span 2;border-radius:16px;overflow:hidden;position:relative;transition:border-radius .6s}.board .tint{position:absolute;inset:0;background:var(--c2,#c9b29b);mix-blend-mode:soft-light;opacity:.6;pointer-events:none;transition:background .6s}.board .big::after{content:"";position:absolute;inset:12px;border:1px solid #fff0;border-radius:inherit;pointer-events:none;transition:border-color .5s}
-.board .big img{width:100%;height:100%;object-fit:cover;min-height:300px;transition:opacity .4s,filter .6s}
+.board .bigw{grid-row:span 2;position:relative;min-height:340px}.board .big{position:absolute;inset:0;border-radius:16px;overflow:hidden;transition:border-radius .6s;isolation:isolate}.board .tint{position:absolute;inset:0;z-index:2;background:var(--c2,#c9b29b);mix-blend-mode:soft-light;opacity:.6;pointer-events:none;transition:background .6s}.board .big::after{content:"";position:absolute;inset:12px;z-index:3;border:1px solid #fff0;border-radius:inherit;pointer-events:none;transition:border-color .5s}
+.board .big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .6s}
+.board .big img.rev{clip-path:circle(0% at 50% 55%);transform:scale(1.18);z-index:1}
+.board .big img.rev.go{animation:reveal 1.15s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes reveal{to{clip-path:circle(150% at 50% 55%);transform:scale(1)}}
+.ftag{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:clamp(46px,6vw,76px)/1 "Pinyon Script",cursive;color:#fff;text-shadow:0 4px 30px #000a;opacity:0;pointer-events:none;z-index:4}
+.ftag.show{animation:tag 1.9s ease forwards}
+@keyframes tag{0%{opacity:0;transform:scale(.8) translateY(14px)}28%{opacity:1;transform:none}72%{opacity:1}100%{opacity:0;transform:scale(1.06)}}
+.occ{position:absolute;left:-14px;bottom:-16px;margin:0;z-index:5;display:flex;align-items:center;gap:10px;background:#fffdf9;border-radius:99px;padding:5px 16px 5px 5px;box-shadow:0 12px 28px #2b1f1a40;font-size:13px;font-weight:600;color:#2b1f1a;transition:transform .4s}
+.occ img{width:48px;height:48px;border-radius:50%;object-fit:cover;transition:opacity .3s}
+.occ.pop{animation:pop .5s ease}@keyframes pop{50%{transform:scale(1.12)}}
+@media(max-width:520px){.occ{left:8px;bottom:8px}}
 .board .sw{display:grid;grid-template-columns:repeat(4,1fr);border-radius:16px;overflow:hidden;min-height:140px;transition:border-radius .5s,gap .5s,min-height .5s}
 .board .sw div{display:flex;align-items:flex-end;padding:8px;font-size:11px;transition:background .5s}
 .board .note2{border-radius:16px;padding:18px;transition:background .5s,color .5s}
@@ -166,7 +176,7 @@ header .btn{min-height:42px;padding:0 18px}
 .board .note2 p{font-size:14px;opacity:.9}
 .board .foot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:6px 4px 2px}
 .board .foot span{color:var(--soft);font-size:14px}
-@media(max-width:520px){.board{grid-template-columns:1fr}.board .big{grid-row:auto}}
+@media(max-width:520px){.board{grid-template-columns:1fr}.board .bigw{grid-row:auto}}
 </style>
 <section id="mood">
   <div class="wrap">
@@ -183,7 +193,7 @@ header .btn{min-height:42px;padding:0 18px}
         <div class="chips" id="feel" role="group" aria-label="Feel"></div>
       </div>
       <div class="board" id="board" aria-live="polite">
-        <div class="big"><img id="mbImg" src="img/aisle.jpg" alt=""><i class="tint"></i></div>
+        <div class="bigw"><div class="big" id="mbBig"><img id="mbImg" src="img/feel_luxury.jpg" alt=""><i class="tint"></i><span class="ftag" id="mbTag" aria-hidden="true"></span></div><figure class="occ" id="mbOcc"><img id="mbOccImg" src="img/aisle.jpg" alt=""><figcaption id="mbOccT">Wedding</figcaption></figure></div>
         <div class="sw" id="mbSw"></div>
         <div class="note2" id="mbNote"><b></b><p></p><small class="fl" id="mbFeel"></small></div>
         <div class="foot"><span id="mbSum"></span><a class="btn gold" id="mbWa" href="https://wa.me/94767773029" target="_blank" rel="noopener">Send this idea on WhatsApp</a></div>
@@ -423,13 +433,27 @@ const chip=(arr,k,fn)=>arr.map((x,i)=>`<button type="button" data-k="${k}" data-
 $('occ').innerHTML=chip(occ,'o',x=>x[0]);
 $('pal').innerHTML=chip(pal,'p',x=>`<i>${x[1].map(c=>`<b style="background:${c}"></b>`).join('')}</i>${x[0]}`);
 $('feel').innerHTML=chip(feel,'f',x=>x);
+let curFeel=null;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)');
+function showFeel(f){
+ if(f===curFeel)return;const first=curFeel===null;curFeel=f;
+ const big=$('mbBig'),src=`img/feel_${f.toLowerCase()}.jpg`,alt=`${f} style inspiration photo`;
+ const old=[...big.querySelectorAll('img')];
+ if(first||reduce.matches){old.forEach((x,i)=>{if(i)x.remove()});old[0].src=src;old[0].alt=alt;return}
+ const n=new Image();n.className='rev';n.alt=alt;
+ n.onload=()=>{requestAnimationFrame(()=>n.classList.add('go'))};
+ n.addEventListener('animationend',()=>{n.classList.remove('rev','go');big.querySelectorAll('img').forEach(x=>{if(x!==n&&(x.compareDocumentPosition(n)&Node.DOCUMENT_POSITION_FOLLOWING))x.remove()})});
+ n.src=src;big.insertBefore(n,big.querySelector('.tint'));
+ const t=$('mbTag');t.textContent=f;t.classList.remove('show');void t.offsetWidth;t.classList.add('show');
+}
 function mood(){
  const o=occ[st.o],p=pal[st.p],f=feel[st.f],bd=$('board');
  bd.dataset.feel=f;
  const byL=[...p[1]].sort((a,b)=>lum(b)-lum(a));
  bd.style.setProperty('--cl',byL[0]);bd.style.setProperty('--c1',p[1][1]);bd.style.setProperty('--c2',p[1][2]);
  $('mbFeel').textContent=feelTxt[f];
- const img=$('mbImg'),src=`img/${o[1]}.jpg`;if(img.getAttribute('src')!==src){img.style.opacity=0;setTimeout(()=>{img.src=src;img.alt=`${o[0]} inspiration photo`;img.style.opacity=1},200)}else img.alt=`${o[0]} inspiration photo`;
+ const oi=$('mbOccImg'),osrc=`img/${o[1]}.jpg`;if(oi.getAttribute('src')!==osrc){oi.src=osrc;const oc=$('mbOcc');oc.classList.remove('pop');void oc.offsetWidth;oc.classList.add('pop')}oi.alt=`${o[0]} photo`;$('mbOccT').textContent=o[0];
+ showFeel(f);
  $('mbSw').innerHTML=p[1].map(c=>{const n=parseInt(c.slice(1),16),l=((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000;return `<div style="background:${c};color:${l>150?'#2b1f1a':'#fff'}">${c}</div>`}).join('');
  const n=$('mbNote');n.style.background=p[1][2];{const k=parseInt(p[1][2].slice(1),16);n.style.color=((k>>16)*299+((k>>8)&255)*587+(k&255)*114)/1000>150?'#2b1f1a':'#fff'}
  n.querySelector('b').textContent=p[2];n.querySelector('p').textContent=p[3];
